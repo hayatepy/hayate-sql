@@ -13,7 +13,7 @@ from .contract import (
 from .database import CommandResult, Database, Observer, QueryEvent, Row
 from .parser import QueryParseError, load_queries, parse_query
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "Cardinality",
