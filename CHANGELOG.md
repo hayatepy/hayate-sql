@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 - 2026-07-26
+
+- Link the canonical ecosystem start page, production golden app, and tested
+  compatibility evidence from the published package description.
+
 ## 0.1.0 - 2026-07-26
 
 - Add one-file/one-query SQL contracts with explicit parameters, row shape,
