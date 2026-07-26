@@ -68,9 +68,16 @@ identity mapには発展させない。
 - PostgreSQL: ephemeral/test databaseへ接続し、schema適用と`prepare`を同一
   transaction内で行う。返却属性を照合した後、transactionをrollbackする。
 - 実行時: 全backendでcardinalityとrow shapeを再検証する。
+- D1: mockだけで完了とせず、公開wheelと同じartifactをworkerd bundleへ入れ、
+  local D1 migrationを適用して4 cardinalityとtelemetry非漏えいを実行検証する。
 
 `EXPLAIN` plan regression budgetは次版候補。まずFolioMCPを含む実利用で、
 固定すべきplan指標と誤検知条件を収集する。
+
+FolioMCPでの初回dogfoodでは、生成moduleがpostponed annotationsを強制すると
+consumer側の実行規約と衝突し、strict Ruffで`cast`表現も警告されることが分かった。
+生成物からfuture importを除き、`cast`の型式を文字列化したうえで、consumer側の
+formatterを通した生成物同期checkを標準運用とした。
 
 ## 6. migrationの責務境界
 
@@ -114,6 +121,6 @@ PostgreSQLの`CREATE INDEX CONCURRENTLY`などtransaction外でしか動かな�
 
 | 版 | 内容 |
 |---|---|
-| v0.1 | contract parser、typed generation、SQLite/D1/asyncpg execution、schema/migration check |
+| v0.1 | contract parser、typed generation、SQLite/D1/asyncpg execution、schema/migration check、実workerd D1 gate |
 | v0.2候補 | FolioMCP実利用から抽出したD1 batch、PostgreSQL/D1 plan regression |
 | 将来 | plain SQL migration apply/status/lockingの需要が複数projectで確認できた場合のみ別package化 |
