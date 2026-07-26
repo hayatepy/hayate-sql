@@ -84,6 +84,10 @@ Generate a typed facade:
 hayate-sql generate queries/ -o app/queries.py
 ```
 
+The generated module intentionally uses only Python 3.12+ syntax and does not
+force postponed annotations. Run the project's formatter after generation
+when its style policy is stricter than the standard output.
+
 The generated function has named arguments and a `TypedDict` result:
 
 ```python
@@ -147,6 +151,17 @@ document = await queries.get_document(
 bookmark = session.bookmark()
 ```
 
+The repository's reproducible workerd probe builds the 0.1.0 wheel, injects
+that wheel into the Python Workers bundle, applies a real local D1 migration,
+and executes `:one`, `:one?`, `:many`, and `:exec`:
+
+```sh
+bash scripts/check_workers_d1.sh
+```
+
+The same probe asserts that telemetry contains neither SQL text nor a sentinel
+bound value.
+
 ### PostgreSQL
 
 ```python
@@ -171,6 +186,7 @@ absent.
 ```python
 def observe(event):
     metrics.histogram("db.query.duration", event.duration_ms, query=event.name)
+
 
 database = SQLiteDatabase("app.db", observer=observe)
 ```

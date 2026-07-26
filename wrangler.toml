@@ -1,0 +1,18 @@
+name = "hayate-sql-d1-contract"
+main = "examples/workers_d1/entry.py"
+compatibility_date = "2026-07-26"
+compatibility_flags = ["python_workers"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hayate-sql-contract"
+database_id = "local"
+migrations_dir = "examples/workers_d1/migrations"
+
+[python_modules]
+exclude = [
+  "**/*.pyc",
+  "**/__pycache__/**",
+  "**/*.dist-info/**",
+  "workers/wsgi.py",
+]

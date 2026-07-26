@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import tomllib
+from pathlib import Path
+
 import pytest
 
+import hayate_sql
 from hayate_sql import (
     Cardinality,
     Column,
@@ -76,6 +80,11 @@ SELECT id FROM item WHERE secret = ?1
     assert first.fingerprint != second.fingerprint
     assert len(first.fingerprint) == 16
     assert "secret-value" not in first.fingerprint
+
+
+def test_source_and_project_versions_match() -> None:
+    project = tomllib.loads(Path("pyproject.toml").read_text())
+    assert hayate_sql.__version__ == project["project"]["version"]
 
 
 @pytest.mark.parametrize(

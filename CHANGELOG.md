@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-07-26
 
 - Add one-file/one-query SQL contracts with explicit parameters, row shape,
   cardinality, and timeout.
@@ -10,3 +10,7 @@
 - Replay validated, forward-only SQL migration histories before checking queries.
 - Add native SQLite, Cloudflare D1, and asyncpg-compatible adapters.
 - Add parameter-free query telemetry.
+- Verify all four cardinalities and telemetry non-disclosure against a real
+  workerd and local D1 database using the built wheel.
+- Keep generated facades compatible with consumers that forbid postponed
+  annotations and use strict Ruff type-checking rules.

@@ -66,6 +66,31 @@ def test_sqlite_check_reports_migration_path(tmp_path: Path, capsys) -> None:
     assert "migration 0001" in captured.err
 
 
+def test_d1_migration_replay_rejects_an_incompatible_query(tmp_path: Path, capsys) -> None:
+    migrations = tmp_path / "migrations"
+    migrations.mkdir()
+    (migrations / "0001_create_document.sql").write_text(
+        "CREATE TABLE document (id INTEGER PRIMARY KEY);"
+    )
+    query = tmp_path / "get_document.sql"
+    query.write_text(QUERY)
+
+    assert (
+        main(
+            [
+                "check",
+                str(query),
+                "--dialect",
+                "d1",
+                "--migrations",
+                str(migrations),
+            ]
+        )
+        == 1
+    )
+    assert "no such column: title" in capsys.readouterr().err
+
+
 def test_sqlite_check_reports_unknown_columns(tmp_path: Path, capsys) -> None:
     schema = tmp_path / "schema.sql"
     query = tmp_path / "bad.sql"
@@ -104,6 +129,7 @@ def test_generate_writes_typed_callable(tmp_path: Path) -> None:
 
     assert main(["generate", str(query_file), "-o", str(output)]) == 0
     generated = output.read_text()
+    assert "from __future__ import annotations" not in generated
     assert "class GetDocumentRow(TypedDict):" in generated
     assert "async def get_document(" in generated
     assert "id: int" in generated
