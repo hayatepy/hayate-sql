@@ -1,5 +1,9 @@
 # hayate-sql
 
+> **Hayate ecosystem:** [Start here](https://github.com/hayatepy/.github/blob/main/docs/START.md)
+> · [Production golden app](https://github.com/hayatepy/golden-app)
+> · [Tested compatibility](https://github.com/hayatepy/.github/blob/main/docs/COMPATIBILITY.md)
+
 Native SQL with a checked, typed execution boundary — not an ORM and not a
 query builder.
 
