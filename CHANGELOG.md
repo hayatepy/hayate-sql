@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - 2026-07-30
+
+- Route package discovery, start, and tested-compatibility links through
+  `hayatepy.dev`, including the PyPI project homepage.
+
 ## 0.1.1 - 2026-07-26
 
 - Link the canonical ecosystem start page, production golden app, and tested

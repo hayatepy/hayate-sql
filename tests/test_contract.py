@@ -87,6 +87,16 @@ def test_source_and_project_versions_match() -> None:
     assert hayate_sql.__version__ == project["project"]["version"]
 
 
+def test_public_discovery_uses_the_canonical_site() -> None:
+    project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+    readme = Path("README.md").read_text(encoding="utf-8")
+
+    assert project["urls"]["Homepage"] == "https://hayatepy.dev/ecosystem/#hayate-sql"
+    assert "[Start here](https://hayatepy.dev/)" in readme
+    assert "[Tested compatibility](https://hayatepy.dev/evidence/compatibility/)" in readme
+    assert "https://github.com/hayatepy/.github/blob/main/docs/" not in readme
+
+
 @pytest.mark.parametrize(
     ("source", "message"),
     [
