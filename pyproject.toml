@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "hayate-sql"
-version = "0.1.1"
+version = "0.1.2"
 description = "SQL-first query contracts for Python, PostgreSQL, SQLite, and Cloudflare D1"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -30,6 +30,7 @@ postgres = ["asyncpg>=0.30"]
 hayate-sql = "hayate_sql.__main__:entrypoint"
 
 [project.urls]
+Homepage = "https://hayatepy.dev/ecosystem/#hayate-sql"
 Repository = "https://github.com/hayatepy/hayate-sql"
 Documentation = "https://github.com/hayatepy/hayate-sql#readme"
 Changelog = "https://github.com/hayatepy/hayate-sql/blob/main/CHANGELOG.md"
